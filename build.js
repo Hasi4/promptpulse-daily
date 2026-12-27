@@ -172,6 +172,7 @@ function layout({ title, description, canonical, body, jsonLd = "", depth = "" }
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="jTE04Hhr6sGJfiHPIvWyr3CoVO6ueSScG8ELfiPwULk" />
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
