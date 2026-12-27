@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hasi4.github.io/promptpulse-daily/sitemap.xml
