@@ -555,13 +555,32 @@ const toolsBody = `
   </script>
 `;
 
+const extraTools = require("./extra-tools")({ fs, path, DOCS_DIR, SITE_URL, SITE_NAME, layout, NATIVE_AD_HTML });
+const extraToolCardsHtml = `
+  <div style="margin:18px 0 26px;">
+    <h2 style="font-size:19px;font-weight:800;margin-bottom:12px;">Standalone High-Speed Browser Utilities</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;">
+      ${extraTools.map(t => `
+        <a href="./${t.slug}" class="card" style="padding:16px;">
+          <div>
+            <span class="tag">${esc(t.badge)}</span>
+            <h2 style="font-size:16px;margin-top:8px;">${esc(t.shortTitle)}</h2>
+            <p style="font-size:13px;">${esc(t.description)}</p>
+          </div>
+          <div class="meta"><span>Free Tool</span><span class="read-more">Open Tool &rarr;</span></div>
+        </a>
+      `).join("")}
+    </div>
+  </div>
+`;
+
 fs.writeFileSync(
   path.join(DOCS_DIR, "tools.html"),
   layout({
-    title: `Free AI, SEO & Freelance Calculators | ${SITE_NAME}`,
-    description: "Free browser-based word counter, AI token cost estimator, and freelance hourly rate calculator with zero login required.",
+    title: `7 Free Online AI, Image, Password & Finance Tools | ${SITE_NAME}`,
+    description: "7 free browser-based utilities: Image Compressor, Strong Password Generator, Loan EMI Calculator, Case Converter, Word Counter, AI Cost Estimator, and Freelance Rate Calculator.",
     canonical: `${SITE_URL}/tools.html`,
-    body: toolsBody
+    body: toolsBody.replace('<div class="grid"', extraToolCardsHtml + '\n    <h2 style="font-size:19px;font-weight:800;margin-bottom:10px;">Instant Calculators</h2>\n    <div class="grid"')
   })
 );
 
@@ -600,7 +619,8 @@ fs.writeFileSync(
 const today = "2026-12-27";
 const urls = [
   { loc: `${SITE_URL}/`, priority: "1.0" },
-  { loc: `${SITE_URL}/tools.html`, priority: "0.9" },
+  { loc: `${SITE_URL}/tools.html`, priority: "0.95" },
+  ...extraTools.map(t => ({ loc: `${SITE_URL}/${t.slug}`, priority: "0.95", lastmod: today })),
   { loc: `${SITE_URL}/about.html`, priority: "0.5" },
   { loc: `${SITE_URL}/privacy.html`, priority: "0.4" },
   { loc: `${SITE_URL}/contact.html`, priority: "0.4" },
