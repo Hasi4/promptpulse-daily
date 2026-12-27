@@ -6,7 +6,7 @@
 const fs = require("fs");
 const path = require("path");
 
-const SITE_URL = "https://hasi4.github.io/promptpulse-daily";
+const SITE_URL = "https://hasi4.github.io";
 const SITE_NAME = "PromptPulse Daily";
 const SITE_TAGLINE = "Practical AI Guides, Tech Fixes & Free Online Tools";
 const DOCS_DIR = path.join(__dirname, "docs");
