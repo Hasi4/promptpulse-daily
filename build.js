@@ -225,9 +225,13 @@ function layout({ title, description, canonical, body, jsonLd = "", depth = "" }
   </footer>
 
   <script src="${depth}ads-config.js" defer></script>
+  <script data-cfasync="false" src="https://abscloud.org/1/ece63a39e86ca99227bfb17c0212c285"></script>
+  <script data-cfasync="false" src="https://bauval.org/14/481049f3841e0c53537c2acae78c6e6d"></script>
 </body>
 </html>`;
 }
+
+const NATIVE_AD_HTML = `<div id="ad-slot-native" class="ad-slot" style="display:block;min-height:90px;margin:22px auto;" aria-label="Sponsored"><div id="container-26d18c91e9f49862832262716da8c710"></div><script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/26d18c91e9f49862832262716da8c710"></script></div>`;
 
 // 1. Build Individual Article Pages
 articles.forEach((art, idx) => {
@@ -237,7 +241,7 @@ articles.forEach((art, idx) => {
   const tocHtml = art.sections.map((s, i) => `<li><a href="#sec-${i + 1}">${esc(s.heading)}</a></li>`).join("");
 
   const sectionsHtml = art.sections.map((s, i) => {
-    const midAd = i === 1 ? `<div id="ad-slot-native" class="ad-slot" aria-label="Sponsored"></div>` : "";
+    const midAd = i === 1 ? `${NATIVE_AD_HTML}` : "";
     const bulletsHtml = s.bullets && s.bullets.length
       ? `<ul>${s.bullets.map(b => `<li>${b}</li>`).join("")}</ul>`
       : "";
@@ -380,7 +384,7 @@ const homeBody = `
       <a href="./tools.html" class="pill-btn" style="background:#10b981;color:#052e16 !important;padding:12px 18px;">Launch Free Calculators &rarr;</a>
     </div>
 
-    <div id="ad-slot-native" class="ad-slot" aria-label="Sponsored"></div>
+    ${NATIVE_AD_HTML}
 
     <div id="articleGrid" class="grid">
       ${articles.map(a => `
@@ -445,7 +449,7 @@ const toolsBody = `
     <h1 style="font-size:clamp(26px,4vw,38px);font-weight:900;margin-top:10px;">Free AI, SEO &amp; Freelance Calculators</h1>
     <p style="color:var(--muted);margin-top:8px;max-width:660px;">Bookmark this page — three fast everyday utilities built for writers, developers, and online freelancers.</p>
 
-    <div id="ad-slot-native" class="ad-slot" aria-label="Sponsored"></div>
+    ${NATIVE_AD_HTML}
 
     <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(310px,1fr));">
       <!-- Tool 1: Word & SEO Counter -->
